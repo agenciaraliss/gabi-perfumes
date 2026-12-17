@@ -1,6 +1,500 @@
-/* Gabriela Perfumes - CSS do layout personalizado - Agencia Raliss / Sites com a Lari
-   gerado em 2026-12-17T22:25:04.327Z a partir dos estilos que os modulos aplicam (home, produto, categoria, natal; desktop e celular conferidos iguais).
-   Vai no campo de CSS do painel por @import, para carregar no head e evitar o pisca. O dist/gabi.js continua aplicando os mesmos estilos. */
+/* Gabriela Perfumes - CSS completo do site - Agencia Raliss / Sites com a Lari
+   1) CSS da cliente (campo de CSS do painel em 17/12), sem as regras da barra de anuncios que o layout substitui
+   2) estilos do layout personalizado (mesmos que o dist/gabi.js aplica)
+   Uso: primeira linha do campo de CSS do painel -> @import url("https://cdn.jsdelivr.net/gh/agenciaraliss/gabi-perfumes@COMMIT/dist/gabi.css"); */
+
+/* ===== 1) CSS DA CLIENTE ===== */
+/* POP-UP DE OFERTAS — COMPUTADOR */
+@media (min-width: 992px) {
+  #promotional-modal {
+    width: 760px !important;
+    max-width: calc(100vw - 48px) !important;
+    height: auto !important;
+    max-height: 90vh !important;
+    top: 50% !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: translate(-50%, -50%) !important;
+    border-radius: 12px !important;
+    overflow: auto !important;
+    background: #fff !important;
+  }
+
+  #promotional-modal .modal-body {
+    padding: 0 !important;
+  }
+
+  #promotional-modal .media-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    grid-template-rows: minmax(550px, auto) !important;
+    grid-template-areas: none !important;
+    gap: 0 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+  }
+
+  /* IMAGEM */
+  #promotional-modal .media-visual {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    position: relative !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+
+  #promotional-modal .media-visual picture {
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  #promotional-modal .media-visual img {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center bottom !important;
+    aspect-ratio: auto !important;
+  }
+
+  /* TEXTO */
+  #promotional-modal .promotional-modal-content {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: stretch !important;
+    gap: 26px !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 100% !important;
+    padding: 44px 36px !important;
+    text-align: center !important;
+    font-family: "Poppins", "Montserrat", sans-serif !important;
+  }
+
+  #promotional-modal .promotional-modal-title {
+    font-family: "Poppins", "Montserrat", sans-serif !important;
+    font-size: 27px !important;
+    font-weight: 400 !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.8px !important;
+    text-transform: none !important;
+    color: #593f34 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: center !important;
+  }
+
+  #promotional-modal .promotional-modal-description {
+    font-family: "Poppins", "Montserrat", sans-serif !important;
+    font-size: 21px !important;
+    font-weight: 400 !important;
+    line-height: 1.35 !important;
+    letter-spacing: -0.5px !important;
+    color: #656565 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: center !important;
+  }
+
+  /* FORMULÁRIO VERTICAL */
+  #promotional-modal .js-newsletter-form-wrapper,
+  #promotional-modal .newsletter-form {
+    margin: 0 !important;
+    width: 100% !important;
+  }
+
+  #promotional-modal .newsletter-form-wrapper {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 22px !important;
+    width: 100% !important;
+  }
+
+  #promotional-modal .newsletter-form-input {
+    flex: none !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 48px !important;
+    padding: 12px !important;
+    border: 1px solid #d9d9d9 !important;
+    border-radius: 7px !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    font-family: "Poppins", "Montserrat", sans-serif !important;
+    font-size: 17px !important;
+    font-weight: 400 !important;
+    color: #555 !important;
+  }
+
+  #promotional-modal .newsletter-form-input::placeholder {
+    color: #a5a5a5 !important;
+    opacity: 1 !important;
+  }
+
+  #promotional-modal .newsletter-form-button {
+    position: static !important;
+    flex: none !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: 60px !important;
+    margin: 10px 0 0 !important;
+    padding: 12px 16px !important;
+    border: 0 !important;
+    border-radius: 7px !important;
+    background: #8f4934 !important;
+    color: #fff !important;
+    font-family: "Poppins", "Montserrat", sans-serif !important;
+    font-size: 22px !important;
+    font-weight: 400 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.5px !important;
+    text-transform: none !important;
+  }
+}
+
+/* REDUZIR O POP-UP */
+@media (min-width: 992px) {
+  #promotional-modal {
+    width: 600px !important;
+    min-width: 0 !important;
+    max-width: calc(100vw - 40px) !important;
+    border-radius: 10px !important;
+  }
+
+  #promotional-modal .media-grid {
+    grid-template-rows: minmax(360px, auto) !important;
+  }
+
+  #promotional-modal .promotional-modal-content {
+    padding: 30px 24px !important;
+    gap: 20px !important;
+  }
+
+  #promotional-modal .promotional-modal-title {
+    font-size: 21px !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.5px !important;
+  }
+
+  #promotional-modal .promotional-modal-description {
+    font-size: 15px !important;
+    line-height: 1.45 !important;
+    letter-spacing: -0.3px !important;
+  }
+
+  #promotional-modal .newsletter-form-wrapper {
+    gap: 14px !important;
+  }
+
+  #promotional-modal .newsletter-form-input {
+    height: 40px !important;
+    padding: 10px !important;
+    font-size: 13px !important;
+  }
+
+  #promotional-modal .newsletter-form-button {
+    height: 43px !important;
+    margin-top: 3px !important;
+    padding: 10px !important;
+    font-size: 16px !important;
+  }
+}
+/* TAMANHO DAS FONTES NA PÁGINA DO PRODUTO */
+
+/* Nome do perfume */
+.js-product-detail h1,
+.js-product-detail .js-product-name,
+#product_form h1,
+h1.js-product-name {
+  font-size: 28px !important;
+  line-height: 1.3 !important;
+}
+
+/* Preço principal */
+#price_display,
+.js-product-detail .js-price-display {
+  font-size: 30px !important;
+  line-height: 1.2 !important;
+}
+
+/* Preço anterior */
+#compare_price_display,
+.js-product-detail .js-compare-price-display {
+  font-size: 15px !important;
+}
+
+/* Ajustes para celular */
+@media (max-width: 767px) {
+  .js-product-detail h1,
+  .js-product-detail .js-product-name,
+  #product_form h1,
+  h1.js-product-name {
+    font-size: 22px !important;
+    line-height: 1.3 !important;
+  }
+
+  #price_display,
+  .js-product-detail .js-price-display {
+    font-size: 26px !important;
+  }
+}
+/* TÍTULOS DAS PÁGINAS */
+.page-header h1,
+.page-header .page-title,
+.page-title,
+h1.category-title,
+h1.js-category-title {
+  font-family: "Montserrat", Arial, sans-serif !important;
+  font-size: 28px !important;
+  font-weight: 400 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.5px !important;
+  text-transform: none !important;
+}
+
+/* TÍTULOS DOS FILTROS */
+.filters-title,
+.filter-title,
+.filter-group-title,
+.js-filter-title,
+.filters h2,
+.filters h3 {
+  font-family: "Montserrat", Arial, sans-serif !important;
+  font-size: 18px !important;
+  font-weight: 400 !important;
+  line-height: 1.4 !important;
+  letter-spacing: 0 !important;
+}
+
+/* CELULAR */
+@media (max-width: 767px) {
+  .page-header h1,
+  .page-header .page-title,
+  .page-title,
+  h1.category-title,
+  h1.js-category-title {
+    font-size: 23px !important;
+  }
+
+  .filters-title,
+  .filter-title,
+  .filter-group-title,
+  .js-filter-title,
+  .filters h2,
+  .filters h3 {
+    font-size: 16px !important;
+  }
+}
+/* PREÇOS APENAS NA PÁGINA DO PRODUTO */
+#price_display,
+.js-product-detail .js-price-display {
+  font-size: 26px !important;
+  line-height: 1.3 !important;
+  font-weight: 400 !important;
+}
+
+/* VALOR NO PIX */
+.js-product-detail .js-payment-discount-price,
+.js-product-detail .js-payment-discount-price-product,
+.js-product-detail .payment-discount-price,
+#product_form .js-payment-discount-price,
+#product_form .js-payment-discount-price-product,
+#product_form .payment-discount-price {
+  font-size: 24px !important;
+  line-height: 1.3 !important;
+  font-weight: 400 !important;
+}
+
+/* TEXTO DO PIX */
+.js-product-detail .js-payment-discount,
+.js-product-detail .payment-discount,
+#product_form .js-payment-discount,
+#product_form .payment-discount {
+  font-size: 14px !important;
+}
+
+/* PARCELAMENTO */
+.js-product-detail .installments,
+.js-product-detail .js-max-installments {
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+}
+
+@media (max-width: 767px) {
+  #price_display,
+  .js-product-detail .js-price-display {
+    font-size: 24px !important;
+  }
+
+  .js-product-detail .js-payment-discount-price,
+  .js-product-detail .js-payment-discount-price-product,
+  .js-product-detail .payment-discount-price,
+  #product_form .js-payment-discount-price,
+  #product_form .js-payment-discount-price-product,
+  #product_form .payment-discount-price {
+    font-size: 22px !important;
+  }
+}
+/* CARRINHO MAIS DELICADO NO CELULAR */
+@media (max-width: 767px) {
+  #modal-cart,
+  #modal-cart button,
+  #modal-cart input {
+    font-family: "Montserrat", Arial, sans-serif !important;
+  }
+
+  #modal-cart {
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+  }
+
+  /* TÍTULO DO CARRINHO */
+  #modal-cart .modal-title {
+    font-size: 18px !important;
+    font-weight: 400 !important;
+    line-height: 1.3 !important;
+  }
+
+  /* SUBTOTAL E DESCONTOS */
+  #modal-cart .cart-totals-row,
+  #modal-cart .cart-totals-row > span {
+    font-size: 13px !important;
+    font-weight: 400 !important;
+  }
+
+  /* TOTAL */
+  #modal-cart .cart-totals-total,
+  #modal-cart .cart-totals-total > span {
+    font-size: 19px !important;
+    font-weight: 500 !important;
+    line-height: 1.3 !important;
+  }
+
+  /* CUPOM */
+  #modal-cart .accordion-item-toggle-text {
+    font-size: 13px !important;
+    font-weight: 400 !important;
+  }
+
+  /* BOTÃO PRINCIPAL */
+  #modal-cart [data-component="cart.checkout-button"] {
+    min-height: 44px !important;
+    padding: 12px 16px !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    border-radius: 6px !important;
+    line-height: 1.4 !important;
+  }
+
+  /* CONTINUAR COMPRANDO */
+  #modal-cart .cart-continue-shopping .btn {
+    font-size: 12px !important;
+    font-weight: 400 !important;
+  }
+}
+/* COMPRA RÁPIDA: visual mais delicado */
+#quickshop-modal .quickshop-name {
+  font-size: 26px !important;
+  font-weight: 400 !important;
+  line-height: 1.3 !important;
+  margin-bottom: 18px !important;
+}
+
+#quickshop-modal .quickshop-price {
+  font-size: 25px !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+}
+
+#quickshop-modal .price-compare {
+  font-size: 15px !important;
+}
+
+#quickshop-modal .quickshop-discount-price {
+  font-size: 19px !important;
+  font-weight: 400 !important;
+}
+
+#quickshop-modal .quickshop-discount-container {
+  font-size: 13px !important;
+  margin-top: 6px !important;
+}
+
+#quickshop-modal .form-label {
+  font-size: 13px !important;
+}
+
+#quickshop-modal .btn-variant {
+  font-size: 13px !important;
+  padding: 8px 12px !important;
+  border-radius: 3px !important;
+}
+
+#quickshop-modal .buy-button-container .btn {
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  min-height: 44px !important;
+  padding: 12px 20px !important;
+  border-radius: 4px !important;
+}
+
+#quickshop-modal .product-stock-number,
+#quickshop-modal .product-stock-label {
+  font-size: 12px !important;
+}
+
+/* Janela menor no computador */
+@media (min-width: 992px) {
+  #quickshop-modal {
+    width: 900px !important;
+    max-width: calc(100vw - 48px) !important;
+  }
+}
+
+/* Celular */
+@media (max-width: 991px) {
+  #quickshop-modal .quickshop-name {
+    font-size: 20px !important;
+    margin-bottom: 12px !important;
+  }
+
+  #quickshop-modal .quickshop-price {
+    font-size: 22px !important;
+  }
+
+  #quickshop-modal .quickshop-discount-price {
+    font-size: 17px !important;
+  }
+}
+
+/* Cashing — ocultar o resumo de estrelas vazias */
+:is([data-slot-item="evaluations-ro"], [data-slot-item="evaluations-oo"])
+  .mi-cursor-pointer:has(svg path[fill="#D4D4D4" i]):not(:has(svg path:not([fill="#D4D4D4" i]))) {
+  display: none !important;
+}
+
+/* KIT DE NATAL — DESTAQUE NO MENU (link para /natal) */
+header a[href*="/natal"],nav a[href*="/natal"],[class*="menu"] a[href*="/natal"],[class*="nav"] a[href*="/natal"]{color:#8f1d2c!important;font-weight:600!important}
+header a[href*="/natal"]::before,nav a[href*="/natal"]::before,[class*="menu"] a[href*="/natal"]::before,[class*="nav"] a[href*="/natal"]::before{content:"🎁";margin-right:6px;font-weight:400}
+header a[href*="/natal"]:hover,nav a[href*="/natal"]:hover{color:#741522!important}
+
+
+.swiper-products-slider{align-items:stretch!important}.swiper-products-slider>div{height:auto!important}.js-product-container,.product-item-information{display:flex!important;flex-direction:column!important}.product-item-information{flex:1!important}.js-item-submit-container{margin-top:auto!important;padding-top:8px}
+
+/* ===== 2) LAYOUT PERSONALIZADO ===== */
 /* gpm-plus-css */
 html body .gp-menu-desktop .gp-menu-panel{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-top:1px solid #EEE0D4!important;box-shadow:0 34px 60px -42px rgba(60,40,30,.45)!important}
 html body .gp-menu-desktop .gp-menu-row>a,html body .gp-menu-desktop .gp-menu-item>summary{position:relative;transition:color .2s}
