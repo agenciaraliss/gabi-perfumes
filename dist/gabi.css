@@ -1193,6 +1193,8 @@ body:not(.gph-two) .js-head-main .head-row.container{min-height:82px!important;h
 body:not(.gph-two) .js-head-main #ns-block-logo img{height:48px!important;width:auto!important;max-width:none!important}
 }
 
-/* 19/12 — home sem "piscar" o layout antigo: o que vem depois do banner só aparece quando o layout novo termina de montar (gabi.js coloca .gpx-ok no body). Segurança: aparece sozinho em 4s mesmo se o script falhar. */
+/* 19/12 — home sem "piscar" o layout antigo: o que vem depois do banner só aparece quando o layout novo termina de montar (19/12: vale para todas as páginas, não só a home) (gabi.js coloca .gpx-ok no body). Segurança: aparece sozinho em 4s mesmo se o script falhar. */
 @keyframes gpxShow{to{visibility:visible}}
-body.template-home:not(.gpx-ok) #MainContent>*:not(:first-child){visibility:hidden;animation:gpxShow 0s linear 4s forwards}
+body:not(.gpx-ok)>header,body:not(.gpx-ok)>#MainContent,body:not(.gpx-ok)>#MainContent~section,body:not(.gpx-ok)>footer{visibility:hidden;animation:gpxShow 0s linear 4s forwards}
+@keyframes gpxIn{from{opacity:0}to{opacity:1}}
+body.gpx-ok>header,body.gpx-ok>#MainContent,body.gpx-ok>#MainContent~section,body.gpx-ok>footer{animation:gpxIn .3s ease-out backwards}
